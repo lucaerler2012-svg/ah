@@ -38,7 +38,7 @@ public class VaultAutoClient implements ClientModInitializer {
     private void tick(Minecraft mc) {
         if (cooldown > 0) { cooldown--; return; }
         if (mc.player == null || mc.level == null || mc.gameMode == null) return;
-        if (mc.screen != null) return;
+        if (!mc.mouseHandler.isMouseGrabbed()) return;
         if (!(mc.hitResult instanceof BlockHitResult hit)
                 || hit.getType() != HitResult.Type.BLOCK) return;
 
@@ -59,7 +59,6 @@ public class VaultAutoClient implements ClientModInitializer {
         if (!selectKey(mc, key)) return;
 
         mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, hit);
-        mc.player.swing(InteractionHand.MAIN_HAND);
         cooldown = 20; // 1 Sekunde Pause
     }
 
